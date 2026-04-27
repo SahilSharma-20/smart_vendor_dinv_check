@@ -1,0 +1,64 @@
+{
+  "generatedAt": "27 Apr 2026, 11:41:25",
+  "metrics": {
+    "totalRecords": 71,
+    "originalCount": 14,
+    "duplicateCount": 57,
+    "uniqueMatchGroups": 14,
+    "uniqueVendors": 1,
+    "totalAmount": 30382.4,
+    "duplicateAmount": 22943.28,
+    "originalAmount": 7439.12,
+    "perfect100Matches": 1,
+    "high90to99Matches": 4,
+    "med70to89Matches": 46,
+    "lowBelow70Matches": 6,
+    "maxDuplicateVersion": 4,
+    "clearedCount": 71,
+    "openCount": 0,
+    "dupAlreadyCleared": 57,
+    "totalAmountFormatted": "₹30,382",
+    "duplicateAmountFormatted": "₹22,943",
+    "originalAmountFormatted": "₹7,439",
+    "duplicatePctCount": 80.3,
+    "duplicatePctAmount": 75.5
+  },
+  "insights": [
+    {
+      "severity": "critical",
+      "text": "57 of 71 records (80.3%) are flagged as Duplicates across 14 match groups. Duplicate amount exposure is ₹22,943 (75.5% of total register value ₹30,382). Immediate payment block and investigation required before next payment run."
+    },
+    {
+      "severity": "critical",
+      "text": "1 duplicate invoice(s) are a 100% match to their originals (amount: ₹100.04). These are confirmed duplicate payments with no ambiguity — reverse or block in SAP immediately to prevent double payment."
+    },
+    {
+      "severity": "critical",
+      "text": "4 duplicates have a 90–99% match score (amount: ₹985.04). Near-certain re-submissions of the same invoice with minor field differences (date or reference). Apply payment block and verify against original before AP processing."
+    },
+    {
+      "severity": "warning",
+      "text": "46 duplicates fall in the 70–89% match band (amount: ₹20,973). May be partial re-invoicing or amended invoices. Cross-check vendor invoice numbers and posting dates against originals before releasing payment."
+    },
+    {
+      "severity": "info",
+      "text": "6 duplicates are below 70% match (amount: ₹885.00). These may be false positives from the duplicate detection algorithm. Investigate individually — prioritise where vendor invoice numbers overlap."
+    },
+    {
+      "severity": "warning",
+      "text": "The highest Version-Duplicate value is 4, meaning at least one original invoice has 4 suspected duplicate entries. Repeated submissions indicate a systemic issue — check vendor EDI feeds, GR re-processing, or manual re-entry workflows."
+    },
+    {
+      "severity": "warning",
+      "text": "All 71 records belong to a single vendor: UCO BANK. The entire duplicate exposure of ₹22,943 is concentrated here. Engage the vendor to reconcile their invoice register against SAP postings and identify the root cause of re-submissions."
+    },
+    {
+      "severity": "critical",
+      "text": "ALERT: 57 duplicate invoice(s) already carry a Clearing Document (amount: ₹22,943), indicating payment may already have been made. Initiate vendor debit note recovery immediately and notify the Finance Controller."
+    },
+    {
+      "severity": "info",
+      "text": "Recommendation: Exclude all Duplicate Document Numbers from the next F110 payment run. Enable 'Check for Duplicate Invoices' in vendor master (LFB1-REPRF) to block re-entry at posting point and reduce future duplicate detection workload."
+    }
+  ]
+}
