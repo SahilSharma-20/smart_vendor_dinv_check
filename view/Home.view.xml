@@ -1,0 +1,110 @@
+<mvc:View controllerName="vdic.zfivdic.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page id="page" showNavButton="false" class="sapUiNoContentPadding vdicPage">
+
+        <customHeader>
+            <Bar class="vdicPageHeader">
+                <contentLeft>
+                    <core:Icon src="sap-icon://duplicate" size="1.2rem" color="#c44500" class="sapUiSmallMarginEnd"/>
+                    <Title text="Vendor Duplicate Invoice Check" titleStyle="H5" class="vdicPageTitle"/>
+                </contentLeft>
+                <contentRight>
+                    <Button id="btnAnalyse"
+                        text="Analyse"
+                        icon="sap-icon://ai"
+                        type="Emphasized"
+                        press="onAnalyse"
+                        class="analyseBtn sapUiSmallMarginEnd"/>
+                    <Button id="btnColumnSettings"
+                        icon="sap-icon://action-settings"
+                        tooltip="Show / Hide Columns"
+                        type="Transparent"
+                        press="onColumnSettings"/>
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+
+            <!-- AI Summary Panel -->
+            <Panel id="aiSummaryPanel" visible="false" class="aiSummaryPanel">
+                <headerToolbar>
+                    <Toolbar height="2.5rem">
+                        <core:Icon src="sap-icon://ai" size="1rem" color="#c44500" class="sapUiTinyMarginEnd"/>
+                        <Title text="AI Executive Summary" titleStyle="H6"/>
+                        <ToolbarSpacer/>
+                        <Button icon="sap-icon://decline" type="Transparent" tooltip="Close" press="onCloseAnalysis"/>
+                    </Toolbar>
+                </headerToolbar>
+                <VBox id="aiSummaryContent" class="aiSummaryContent"/>
+            </Panel>
+
+            <!-- Filter Bar -->
+            <Panel class="vdicFilterPanel">
+                <HBox wrap="Wrap" alignItems="End" class="vdicFilterRow">
+                    <VBox class="vdicFilterItem">
+                        <Label text="Company Code" design="Bold"/>
+                        <ComboBox id="filterCompanyCode" width="150px" placeholder="All"/>
+                    </VBox>
+                    <VBox class="vdicFilterItem">
+                        <Label text="Doc Date From" design="Bold"/>
+                        <DatePicker id="filterDateFrom" width="160px"
+                            placeholder="DD.MM.YYYY"
+                            valueFormat="yyyy-MM-dd"
+                            displayFormat="dd.MM.yyyy"/>
+                    </VBox>
+                    <VBox class="vdicFilterItem">
+                        <Label text="Doc Date To" design="Bold"/>
+                        <DatePicker id="filterDateTo" width="160px"
+                            placeholder="DD.MM.YYYY"
+                            valueFormat="yyyy-MM-dd"
+                            displayFormat="dd.MM.yyyy"/>
+                    </VBox>
+                    <VBox class="vdicFilterItem">
+                        <Label text="Document No" design="Bold"/>
+                        <Input id="filterDocNo" width="155px" placeholder="Document No."/>
+                    </VBox>
+                    <VBox class="vdicFilterItem">
+                        <Label text="Match Type" design="Bold"/>
+                        <ComboBox id="filterMatchType" width="140px" placeholder="All"/>
+                    </VBox>
+                    <VBox class="vdicFilterItem">
+                        <Label text="Business Area" design="Bold"/>
+                        <ComboBox id="filterBusinessArea" width="140px" placeholder="All"/>
+                    </VBox>
+                    <HBox alignItems="Center" class="vdicFilterBtns">
+                        <Button id="btnGo" text="Go" type="Emphasized"
+                            icon="sap-icon://search" press="onGo"
+                            class="sapUiTinyMarginEnd"/>
+                        <Button id="btnReset" text="Reset"
+                            icon="sap-icon://refresh" press="onReset"/>
+                    </HBox>
+                </HBox>
+            </Panel>
+
+            <!-- Record Info Bar -->
+            <HBox alignItems="Center" class="vdicInfoBar">
+                <Text id="txtRecordCount" text="Loading..." class="vdicRecordCount"/>
+            </HBox>
+
+            <!-- Main Table -->
+            <t:Table
+                id="vdicTable"
+                visibleRowCount="15"
+                minAutoRowCount="12"
+                selectionMode="None"
+                alternateRowColors="true"
+                columnHeaderHeight="42"
+                rowHeight="36"
+                enableColumnReordering="true"
+                class="vdicMainTable">
+            </t:Table>
+
+        </content>
+    </Page>
+</mvc:View>

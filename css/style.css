@@ -1,0 +1,188 @@
+/* Enter your custom styles here */
+/* ══════════════════════════════════════════════
+   Vendor Duplicate Invoice Check – Stylesheet
+   ══════════════════════════════════════════════ */
+
+.vdicPage { background: #f5f4f2; }
+
+.vdicPageHeader {
+    background: #ffffff !important;
+    border-bottom: 2px solid #f5ddd0 !important;
+    box-shadow: 0 2px 8px rgba(196, 69, 0, 0.08);
+}
+
+.vdicPageTitle {
+    font-weight: 700 !important;
+    color: #2a1a10 !important;
+}
+
+/* Analyse button — amber-orange accent */
+.analyseBtn.sapMBtn .sapMBtnInner {
+    background: linear-gradient(135deg, #c44500, #e05a00) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    box-shadow: 0 2px 6px rgba(196, 69, 0, 0.35) !important;
+}
+.analyseBtn.sapMBtn:hover .sapMBtnInner {
+    background: linear-gradient(135deg, #9e3600, #b84800) !important;
+}
+
+/* AI Summary Panel */
+.aiSummaryPanel {
+    margin: 0.75rem 1rem 0.5rem 1rem;
+    border-radius: 10px !important;
+    border: 1px solid #f0d0bc !important;
+    background: linear-gradient(135deg, #fff8f5 0%, #fff2ec 100%) !important;
+    box-shadow: 0 4px 16px rgba(196, 69, 0, 0.10) !important;
+    overflow: hidden;
+}
+
+.aiSummaryPanel > .sapMPanelHdr {
+    background: rgba(196, 69, 0, 0.06) !important;
+    border-bottom: 1px solid #f0d0bc !important;
+    border-radius: 10px 10px 0 0 !important;
+}
+
+.aiSummaryContent {
+    padding: 0.75rem 1rem;
+    gap: 0.4rem;
+}
+
+.aiMetricsRow {
+    gap: 0.6rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #f0d8cc;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.aiMetricCard {
+    background: #ffffff;
+    border: 1px solid #f2d8c8;
+    border-radius: 8px;
+    padding: 0.55rem 1rem;
+    min-width: 130px;
+    box-shadow: 0 1px 4px rgba(196, 69, 0, 0.07);
+    transition: box-shadow 0.15s ease;
+}
+.aiMetricCard:hover {
+    box-shadow: 0 3px 10px rgba(196, 69, 0, 0.14);
+}
+
+.aiMetricLabel {
+    font-size: 0.68rem !important;
+    color: #8a6a58 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600 !important;
+    display: block;
+    margin-bottom: 0.15rem;
+}
+
+.aiMetricValue .sapMTitle {
+    color: #c44500 !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+}
+
+.aiInsightRow {
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    gap: 0.6rem;
+    margin-bottom: 0.35rem;
+}
+
+.aiInsight-critical {
+    background: #fff3f0;
+    border-left: 3px solid #bb0000;
+}
+
+.aiInsight-warning {
+    background: #fff8f0;
+    border-left: 3px solid #c44500;
+}
+
+.aiInsight-info {
+    background: #f5f8ff;
+    border-left: 3px solid #0064d9;
+}
+
+.aiInsightIcon { margin-top: 0.15rem; flex-shrink: 0; }
+
+.aiInsightText {
+    font-size: 0.85rem !important;
+    line-height: 1.55 !important;
+    color: #2c2018 !important;
+}
+
+.aiTimestamp {
+    font-size: 0.72rem !important;
+    color: #a08878 !important;
+    font-style: italic;
+    margin-top: 0.4rem;
+    display: block;
+}
+
+/* Filter Bar */
+.vdicFilterPanel {
+    margin: 0.5rem 1rem !important;
+    border-radius: 8px !important;
+    border: 1px solid #ede0d8 !important;
+    background: #ffffff !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05) !important;
+}
+
+.vdicFilterRow {
+    padding: 0.6rem 1rem;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.vdicFilterItem { gap: 0.2rem; }
+
+.vdicFilterItem .sapMLabel {
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    color: #4a3830 !important;
+}
+
+.vdicFilterBtns { gap: 0.4rem; padding-bottom: 0.05rem; }
+
+/* Info bar */
+.vdicInfoBar { padding: 0.3rem 1.25rem 0.2rem 1.25rem; }
+
+.vdicRecordCount {
+    font-size: 0.78rem !important;
+    color: #8a6a58 !important;
+    font-weight: 500;
+}
+
+/* Main Table */
+.vdicMainTable {
+    margin: 0 1rem 1rem 1rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #ece0d8;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.vdicMainTable .sapUiTableColHdrCnt {
+    background: #fdf6f2 !important;
+    border-bottom: 2px solid #e8d0c0 !important;
+}
+
+.vdicMainTable .sapUiTableColCell {
+    font-weight: 600 !important;
+    font-size: 0.78rem !important;
+    color: #2a1a10 !important;
+}
+
+.vdicMainTable .sapUiTableDataCell {
+    font-size: 0.8rem !important;
+    color: #3a2820 !important;
+}
+
+.vdicMainTable .sapUiTableRowAlternate .sapUiTableCellInner {
+    background: #fdfaf8 !important;
+}
